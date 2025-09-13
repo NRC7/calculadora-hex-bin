@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor Hexadecimal - Binario - Decimal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+
+        input, select, button {
+            margin: 10px 0;
+            padding: 8px;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .result, .length {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Conversor de Base</h2>
+    
+    <label for="conversionType">Selecciona la conversión:</label>
+    <select id="conversionType">
+        <option value="hexToBin">Hexadecimal a Binario</option>
+        <option value="binToHex">Binario a Hexadecimal</option>
+        <option value="decToBin">Decimal a Binario</option>
+        <option value="binToDec">Binario a Decimal</option>
+    </select>
+    
+    <input type="text" id="inputValue" placeholder="Ingresa un valor">
+    
+    <button onclick="convert()">Convertir</button>
+    
+    <div class="result" id="result"></div>
+    <div class="length" id="length"></div> <!-- Este es el nuevo div para mostrar la longitud -->
+</div>
+
+<script>
+    function convert() {
+        const conversionType = document.getElementById("conversionType").value;
+        const inputValue = document.getElementById("inputValue").value.trim();
+        const resultElement = document.getElementById("result");
+        const lengthElement = document.getElementById("length");
+        
+        let result = '';
+        
+        // Validar la entrada
+        if (inputValue === '') {
+            resultElement.innerText = "Por favor, ingresa un valor.";
+            lengthElement.innerText = ''; // Limpiar longitud
+            return;
+        }
+
+        try {
+            if (conversionType === "hexToBin") {
+                // Convertir de Hexadecimal a Binario
+                if (!/^[0-9A-Fa-f]+$/.test(inputValue)) {
+                    resultElement.innerText = "Valor hexadecimal inválido.";
+                    lengthElement.innerText = ''; // Limpiar longitud
+                    return;
+                }
+                result = parseInt(inputValue, 16).toString(2);
+            } else if (conversionType === "binToHex") {
+                // Convertir de Binario a Hexadecimal
+                if (!/^[01]+$/.test(inputValue)) {
+                    resultElement.innerText = "Valor binario inválido.";
+                    lengthElement.innerText = ''; // Limpiar longitud
+                    return;
+                }
+                result = parseInt(inputValue, 2).toString(16).toUpperCase();
+            } else if (conversionType === "decToBin") {
+                // Convertir de Decimal a Binario
+                if (!/^\d+$/.test(inputValue)) {
+                    resultElement.innerText = "Valor decimal inválido.";
+                    lengthElement.innerText = ''; // Limpiar longitud
+                    return;
+                }
+                result = parseInt(inputValue, 10).toString(2);
+            } else if (conversionType === "binToDec") {
+                // Convertir de Binario a Decimal
+                if (!/^[01]+$/.test(inputValue)) {
+                    resultElement.innerText = "Valor binario inválido.";
+                    lengthElement.innerText = ''; // Limpiar longitud
+                    return;
+                }
+                result = parseInt(inputValue, 2).toString(10);
+            }
+
+            resultElement.innerText = `Resultado: ${result}`;
+            
+            // Mostrar la longitud del resultado
+            lengthElement.innerText = `Longitud: ${result.length} caracteres`;
+        } catch (error) {
+            resultElement.innerText = "Hubo un error en la conversión.";
+            lengthElement.innerText = ''; // Limpiar longitud
+        }
+    }
+</script>
+
+</body>
+</html>
